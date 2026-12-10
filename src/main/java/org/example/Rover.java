@@ -25,38 +25,60 @@ public class Rover {
         return direction;
     }
 
-    
-public void receiveCommands(String commands) {
+    public void receiveCommands(String commands) {
 
-    for (int i = 0; i < commands.length(); i++) {
+        for (int i = 0; i < commands.length(); i++) {
 
-        char command = commands.charAt(i);
+            char command = commands.charAt(i);
 
-        if (command == 'r') {
+            if (command == 'r') {
 
-            if (direction == 'N') {
-                direction = 'E';
-            } else if (direction == 'E') {
-                direction = 'S';
-            } else if (direction == 'S') {
-                direction = 'W';
-            } else if (direction == 'W') {
-                direction = 'N';
-            }
+                if (direction == 'N') {
+                    direction = 'E';
+                } else if (direction == 'E') {
+                    direction = 'S';
+                } else if (direction == 'S') {
+                    direction = 'W';
+                } else if (direction == 'W') {
+                    direction = 'N';
+                }
 
-        } else if (command == 'l') {
+            } else if (command == 'l') {
 
-            if (direction == 'N') {
-                direction = 'W';
-            } else if (direction == 'W') {
-                direction = 'S';
-            } else if (direction == 'S') {
-                direction = 'E';
-            } else if (direction == 'E') {
-                direction = 'N';
+                if (direction == 'N') {
+                    direction = 'W';
+                } else if (direction == 'W') {
+                    direction = 'S';
+                } else if (direction == 'S') {
+                    direction = 'E';
+                } else if (direction == 'E') {
+                    direction = 'N';
+                }
+
+            } else if (command == 'f') {
+
+                if (direction == 'N') {
+                    y++;
+                } else if (direction == 'S') {
+                    y--;
+                } else if (direction == 'E') {
+                    x++;
+                } else if (direction == 'W') {
+                    x--;
+                }
+
+            } else if (command == 'b') {
+
+                if (direction == 'N') {
+                    y--;
+                } else if (direction == 'S') {
+                    y++;
+                } else if (direction == 'E') {
+                    x--;
+                } else if (direction == 'W') {
+                    x++;
+                }
             }
         }
     }
-}
-
 }

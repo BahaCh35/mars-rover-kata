@@ -43,5 +43,26 @@ public void testTurnRightTwice() {
     assertEquals('S', rover.getDirection());
 }
 
+@Test
+public void testMoveForward() {
+    Rover rover = new Rover(2, 3, 'N');
+
+    rover.receiveCommands("f");
+
+    assertEquals(2, rover.getX());
+    assertEquals(4, rover.getY());
+}
+
+
+@Test
+public void testMoveBackward() {
+    Rover rover = new Rover(2, 3, 'N');
+
+    rover.receiveCommands("b");
+
+    assertEquals(2, rover.getX());
+    assertEquals(2, rover.getY());
+}
+
 
 }
